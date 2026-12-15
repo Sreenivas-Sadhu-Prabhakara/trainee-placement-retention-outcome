@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Trainee Placement &amp; Retention Outcome Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Placement &amp; Retention Outcomes <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Skilling &amp; vocational training · India and the Philippines</p>
+    <h1>Placement and retention outcomes a provider can stand behind</h1>
+    <p class="lede">Placements drive scheme payments, so the numbers have every reason to drift upwards. This register is append-only, a placement with no evidence attached is shown as unverified rather than counted, and a retention check-in nobody answered is counted as <strong>no response</strong> — never as a retention, and never dropped from the denominator.</p>
+    <div class="who">
+      <span class="pill">NSDC / PMKVY providers and TESDA centres</span>
+      <span class="pill reg">Append-only · evidence-gated · no response is its own count</span>
+      <span class="pill">Runs on your machine, sends nothing</span>
+    </div>
+  </section>
+
+  <div class="scopeline">
+    <div class="field">
+      <label for="cohort">Batch <span class="hint">a batch, or the whole centre</span></label>
+      <select id="cohort"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As at <span class="hint">leave at today, or look back at a reporting date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Outcome board</button>
+    <button type="button" data-tab="trainee" aria-pressed="false">One trainee</button>
+    <button type="button" data-tab="entry" aria-pressed="false">Record an entry</button>
+    <button type="button" data-tab="checkins" aria-pressed="false">Retention check-ins</button>
+    <button type="button" data-tab="report" aria-pressed="false">Report</button>
+    <button type="button" data-tab="data" aria-pressed="false">Settings &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── outcome board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>What this batch actually achieved</h2>
+    <div id="board-headline"></div>
+    <div class="counts" id="board-counts"></div>
+    <div id="board-rates"></div>
+    <div id="board-notes"></div>
+
+    <h3 class="sub">Salaries recorded</h3>
+    <div id="board-salary"></div>
+
+    <h3 class="sub">Every trainee on this board</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Trainee</th><th>Placement</th><th>Evidence</th><th>Role fit</th>
+            <th>Joined</th><th>3-month mark</th><th>At the mark</th><th>Check-ins</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>Nothing on the register yet. Start under <strong>Record an entry</strong> by enrolling a trainee, then record the offer and the joining date.</p>
+    <p class="note">Every state on this board carries the reason it was reached — open a trainee to read it. Nothing here is a finding about your scheme: this tool holds no required placement rate and no required retention rate, and it never says you have met one.</p>
+  </section>
+
+  <!-- ───────── one trainee ───────── -->
+  <section class="card panel" id="panel-trainee" hidden>
+    <h2>One trainee, and everything recorded about them</h2>
+    <div class="field">
+      <label for="trainee-pick">Trainee</label>
+      <select id="trainee-pick"></select>
+    </div>
+    <div id="trainee-body"></div>
+  </section>
+
+  <!-- ───────── record an entry ───────── -->
+  <section class="card panel" id="panel-entry" hidden>
+    <h2>Record an entry</h2>
+    <p class="hint">The register is append-only. There is no edit button and no delete button anywhere in this tool, and the API has no route for either. To correct a mistake, record the entry again with <strong>Corrects entry number</strong> filled in: both entries stay in the file, the old one marked as superseded, and every count is worked out again from what is there.</p>
+    <form id="entry-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="e-kind">What happened</label>
+          <select id="e-kind"></select>
+        </div>
+        <div class="field">
+          <label for="e-trainee">Trainee <span class="hint">their enrolment id in your own records</span></label>
+          <div class="inp"><input type="text" id="e-trainee" required placeholder="BATCH-A/07"></div>
+        </div>
+      </div>
+      <div class="field" id="f-trainee-pick">
+        <label for="e-trainee-pick">…or pick one already on the register</label>
+        <select id="e-trainee-pick"></select>
+      </div>
+      <div class="field">
+        <label for="e-ondate" id="l-ondate">Date it happened</label>
+        <div class="inp"><input type="date" id="e-ondate"></div>
+      </div>
+
+      <div class="row2" id="f-enrolled">
+        <div class="field">
+          <label for="e-name">Trainee's name</label>
+          <div class="inp"><input type="text" id="e-name"></div>
+        </div>
+        <div class="field">
+          <label for="e-mobile">Mobile <span class="hint">for the check-in link; stays on this machine</span></label>
+          <div class="inp"><input type="text" id="e-mobile" placeholder="9876543210"></div>
+        </div>
+      </div>
+      <div class="row2" id="f-enrolled2">
+        <div class="field">
+          <label for="e-qual">Qualification trained for <span class="hint">the QP/NOS code or the NC title, as your records have it</span></label>
+          <div class="inp"><input type="text" id="e-qual" placeholder="Sewing Machine Operator"></div>
+        </div>
+        <div class="field">
+          <label for="e-cohort">Batch</label>
+          <div class="inp"><input type="text" id="e-cohort" placeholder="BATCH-A"></div>
+        </div>
+      </div>
+
+      <div class="row2" id="f-employer">
+        <div class="field">
+          <label for="e-employer">Employer</label>
+          <div class="inp"><input type="text" id="e-employer" placeholder="Shree Garments"></div>
+        </div>
+        <div class="field">
+          <label for="e-role">Role</label>
+          <div class="inp"><input type="text" id="e-role" placeholder="Sewing machine operator"></div>
+        </div>
+      </div>
+      <div class="row2" id="f-salary">
+        <div class="field">
+          <label for="e-salary">Monthly salary <span class="hint" id="h-salary">in whole currency units; stored as minor units</span></label>
+          <div class="inp"><input type="text" id="e-salary" inputmode="decimal" placeholder="12500.00"></div>
+        </div>
+        <div class="field">
+          <label for="e-relevance">Does the role relate to the qualification?</label>
+          <select id="e-relevance">
+            <option value="related">Related to what they trained for</option>
+            <option value="unrelated">Unrelated to what they trained for</option>
+            <option value="unassessed">Not assessed yet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2" id="f-evidence">
+        <div class="field">
+          <label for="e-evidence">What the evidence is</label>
+          <select id="e-evidence">
+            <option value="offer-letter">Offer letter</option>
+            <option value="employer-confirmation">Employer's confirmation</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="e-reference">Where the document is kept <span class="hint">a path or a note; nothing is uploaded</span></label>
+          <div class="inp"><input type="text" id="e-reference" placeholder="offers/2026/batch-a/07.pdf"></div>
+        </div>
+      </div>
+
+      <div class="field" id="f-channel">
+        <label for="e-channel">How you reached them</label>
+        <select id="e-channel">
+          <option value="whatsapp">WhatsApp</option>
+          <option value="sms">SMS</option>
+          <option value="call">Phone call</option>
+          <option value="in-person">In person</option>
+        </select>
+      </div>
+
+      <div class="field" id="f-outcome">
+        <label for="e-outcome">What came back</label>
+        <select id="e-outcome">
+          <option value="working">Still working there</option>
+          <option value="left">No longer working there</option>
+          <option value="unreachable">No response — could not be reached</option>
+        </select>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="e-supersedes">Corrects entry number <span class="hint">leave empty unless this is a correction</span></label>
+          <div class="inp"><input type="number" id="e-supersedes" min="1" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="e-note">Note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-note"></div>
+        </div>
+      </div>
+
+      <p class="note" id="entry-help"></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Append this entry</button>
+        <button class="btn ghost" type="reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── check-ins ───────── -->
+  <section class="card panel" id="panel-checkins" hidden>
+    <h2>Retention check-ins, prepared — not sent</h2>
+    <p class="hint">This tool sends nothing. It writes the message and gives you a link to tap on your own phone, so it goes from your number in your name. <strong>Prepared</strong> and <strong>sent</strong> are counted separately, and nothing here is ever shown as sent because it was prepared.</p>
+    <div class="counts" id="checkin-counts"></div>
+    <div id="checkin-body"></div>
+    <p class="empty" id="checkin-empty" hidden>No check-in is due on this date for this batch. That is only true of the trainees you have recorded.</p>
+  </section>
+
+  <!-- ───────── report ───────── -->
+  <section class="card panel" id="panel-report" hidden>
+    <h2>Outcome report</h2>
+    <div class="layout-warning" id="layout-warning"></div>
+    <p class="hint">One row per trainee, every trainee on the board — the unplaced, the unverified and the unreachable included. There is no filter here and there will not be one: a report that can be narrowed to the good rows is a report nobody can trust.</p>
+    <div class="btnrow">
+      <a class="btn primary" id="report-link" href="api/report.csv">Download the report</a>
+    </div>
+    <h3 class="sub">What is in the summary block</h3>
+    <div id="report-summary"></div>
+    <h3 class="sub">The columns</h3>
+    <div id="report-columns"></div>
+    <h3 class="sub">Tranche payments are a different tool's job</h3>
+    <p class="hint">Working out what a scheme owes a batch — milestone and tranche reconciliation against the payment terms — is not done here, and the evidence this register holds is an input to it. This tool produces placement and retention outcomes; the companion tool reconciles the tranches. The address is plain text so you can copy it into your own browser; this tool makes no outbound request of any kind.</p>
+    <pre>Skilling Scheme Batch Milestone Payment — tranche reconciliation
+  https://sreenivas-sadhu-prabhakara.github.io/skilling-scheme-batch-milestone-payment/</pre>
+  </section>
+
+  <!-- ───────── settings and data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Settings and data</h2>
+
+    <h3 class="sub">Your centre</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="s-provider">Provider or training partner</label>
+        <div class="inp"><input type="text" id="s-provider"></div>
+      </div>
+      <div class="field">
+        <label for="s-centre">Centre <span class="hint">the name the trainees know you by; it goes in the check-in message</span></label>
+        <div class="inp"><input type="text" id="s-centre"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="s-market">Market <span class="hint">sets the currency, the country calling code and the body named on the report</span></label>
+      <select id="s-market"></select>
+    </div>
+
+    <h3 class="sub">The retention window</h3>
+    <p class="hint">Measured from the day the trainee <strong>joined</strong>, never from the offer date. Three months is the window this tool ships with and the one it was built for; it is not quoted from any instrument, so set the one your scheme actually asks for. Nothing counts as retained before the mark is reached, and nothing counts as retained without an answer dated on or after it.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="s-window">Window</label>
+        <div class="inp has-suf"><input type="number" id="s-window" min="1" max="60" step="1"><span class="suf">months</span></div>
+      </div>
+      <div class="field">
+        <label for="s-lead">Show a check-in as due this far ahead of the mark</label>
+        <div class="inp has-suf"><input type="number" id="s-lead" min="0" max="365" step="1"><span class="suf">days</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save these settings</button>
+    </div>
+
+    <h3 class="sub">What this tool does not do</h3>
+    <div class="prose">
+      <ul>
+        <li><strong>It states no threshold.</strong> No required placement rate, no minimum retention percentage, no tranche split, no reporting deadline and no form number appears anywhere in it. Those are set by the guidelines of the scheme you are under and they change. The tool counts what you recorded and shows its working.</li>
+        <li><strong>It does not say you are compliant.</strong> It cannot. It has no connection to NSDC, to the Skill India system, to TESDA or to anything else, and it knows only what you typed in.</li>
+        <li><strong>It stores no documents.</strong> Evidence is a reference to where you keep the offer letter or the employer's confirmation. The tool never reads the document, copies it or sends it anywhere.</li>
+        <li><strong>It sends no messages.</strong> Check-ins are prepared as links you tap. There is no gateway, no account and no outbound request.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">Where your data lives, and who can read it</h3>
+    <p class="hint">One JSON file, at the path below. It holds trainees' names, mobile numbers, employers, roles and salaries — personal data about real people, and in several places employment data about them. It is written with owner-only permissions (mode 600), so it is readable by the operating-system account that runs this tool and by nobody else on the machine; anyone with administrator rights on the machine, or with a copy of the file or of your backups, can read it too. Back it up by copying that one file, and treat the copy the same way. No trainee's name or id appears in anything this tool prints to the screen it was started from, or in the name of any file it exports.</p>
+    <pre id="data-file-full"></pre>
+
+    <h3 class="sub">The register</h3>
+    <p class="hint">Append-only, with no edit path and no delete path. Every balance and every count on the outcome board is worked out by replaying the entries, so there is no stored total that can drift away from them. Each entry keeps two dates apart: the day you say the thing happened, and the moment this tool recorded it — which is this machine's clock and cannot be set from the interface.</p>
+    <div id="entry-count"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Trainee Placement &amp; Retention Outcome Tracker · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for skilling providers in India and the Philippines: an append-only register of trainee placements and three-month retention outcomes, where an unverified placement is shown as unverified and an unanswered check-in is counted as no response rather than as a retention.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Placement &amp; Retention Outcomes <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Skilling &amp; vocational training · India and the Philippines</p>
+    <h1>Trainee placement and retention outcomes, recorded so they can be defended</h1>
+    <p class="lede">Placement numbers decide scheme payments and a centre's standing, so they have every reason to drift upwards. This tool is built against that pull: the register is append-only, a placement with no evidence attached is shown as unverified rather than counted, and a retention check-in nobody answered is reported as <strong>no response</strong> — never folded into retained, never dropped from the denominator.</p>
+    <div class="who">
+      <span class="pill">NSDC / PMKVY providers · TESDA centres</span>
+      <span class="pill reg">Append-only · evidence-gated · no invented thresholds</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The problem it is built for</h2>
+    <p>A skilling provider has to prove placements. The proof lives in call logs, in a WhatsApp thread with a placement officer, in a photographed offer letter on somebody's phone, and in a spreadsheet nobody has opened since the batch closed. And the three-month retention check — the part the scheme actually asks about — is routinely never done, because by then the batch is over, the staff have moved on to the next one, and the trainees' numbers have changed.</p>
+    <p>That produces a figure with no working behind it. Worse, it produces a figure that only ever rounds in one direction, because every gap in the evidence quietly resolves in the provider's favour: the trainee nobody could reach gets counted as placed and left in, the offer letter that never arrived gets counted anyway, the trainee who was placed as a security guard after a tailoring course gets counted as placed in trade.</p>
+    <p>This tool records the same facts and refuses each of those resolutions.</p>
+
+    <h2>What it does</h2>
+
+    <p><strong>An append-only register.</strong> Each trainee's enrolment, offer, joining, employer change, exit, evidence and check-in is one entry. There is no edit button and no delete button anywhere in the tool, and the API behind it has no route for either. A mistake is corrected by appending a new entry naming the one it supersedes; both stay in the file, the old one marked, and every count on the board is worked out again by replaying what is there. There is no stored total that can drift away from the entries.</p>
+    <p>Every entry keeps two dates apart and labels them apart: the day you say the thing happened, and the moment this tool recorded it, which is the machine's clock and cannot be set from the interface. An entry recorded three months after the day it asserts is not forbidden — it is shown as what it is, which is the first thing anyone reviewing the register will ask about.</p>
+
+    <p><strong>Placements, verified or not.</strong> A placement with no offer letter and no employer confirmation recorded against it appears on the board marked <em>unverified</em> and is kept out of the headline figure. It is not hidden and it is not deleted. Attaching the evidence is what moves it — and an offer letter alone is reported as what it is, since an offer letter shows a job was offered and only the employer's confirmation shows the trainee is actually there.</p>
+    <p><strong>No document is ever uploaded or stored.</strong> Evidence carries a <em>reference</em> to where the paper is kept: a path or a sentence in your own words. The tool never reads it, copies it or sends it anywhere.</p>
+
+    <p><strong>The three-month mark, counted from the joining date.</strong> Not from the offer date — which is the mistake that closes a window early and turns a check-in that is genuinely due into one that looks done. A trainee who was offered a job in November and started in January reaches three months in April, and the tool says so. Month ends clamp rather than roll: somebody who joined on 30 November reaches the mark on 28 February, or the 29th in a leap year.</p>
+
+    <p><strong>Check-ins that are prepared, not sent.</strong> The tool has no gateway, no account and no outbound connection. It writes the message and hands over a <code>wa.me</code> or <code>sms:</code> link to tap on your own phone, so it goes from your number in your name. <em>Prepared</em> and <em>sent</em> are counted as two different things, and nothing is ever shown as sent because it was prepared. A number typed without a country code is completed from the market's calling code and the tool says it did so; a number it cannot use produces no link and an honest note, because a dead link looks like a check-in that was made.</p>
+
+    <h2>The one thing this tool will not do</h2>
+    <div class="note">
+      <p><strong>An unanswered check-in is not a retention.</strong> "No response" is its own count on every board, in every export and in the per-trainee verdict. It is never folded into retained, and it is never taken out of the denominator of the retained percentage.</p>
+      <p>That last clause is the whole point. If an unreachable trainee were dropped from the denominator, a provider could raise their retention rate by not reaching people. The tests assert directly that adding an unreachable trainee to a batch moves the percentage <em>down</em> and never up, and that the same holds for a trainee whose window has closed with no check-in recorded at all.</p>
+    </div>
+
+    <h3>The retention states, and what each one means</h3>
+    <ul>
+      <li><strong>Window still open</strong> — the mark has not arrived. Nothing counts as retained before it, even if a check-in last month found them working: the question is whether they are in work <em>at</em> the mark.</li>
+      <li><strong>Retained at the mark</strong> — a check-in dated on or after the mark confirmed they were still working. Or they are recorded as having left on a date on or after the mark, which means they were in work when it passed.</li>
+      <li><strong>Left before the mark</strong> — a leaving date, or a check-in answer, before the mark. A "they have left" answer dated after the mark with no leaving date also counts here, because it is not known whether they were there at the mark and the figure should not be flattered by what is not known.</li>
+      <li><strong>No response — unreachable</strong> — a check-in on or after the mark got no answer.</li>
+      <li><strong>Check-in due — not checked</strong> — the mark has passed and nothing has been recorded. Not checked is not retained.</li>
+      <li><strong>Not placed</strong> — no joining date, so no window ever started. Nobody who was never placed is counted in the retention figures, either way.</li>
+    </ul>
+    <p>Each state arrives with the reason it was reached, in a sentence naming the dates it was reached from. Nothing in this tool is a bare verdict.</p>
+
+    <h3>The awkward cases it handles on purpose</h3>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Changed employer inside the window</h3>
+        <p>Still in work at the mark, but not with the employer who made the placement. Counted as retained, flagged as a change, and reported as its own number — because whether your scheme counts that is the scheme's business, not this tool's.</p>
+      </div>
+      <div class="feat">
+        <h3>Placed in an unrelated role</h3>
+        <p>A tailoring graduate placed as a housekeeping attendant is a placement. Whether it is a placement <em>in the trade</em> is a different question, so the role's relevance is recorded as related, unrelated or not assessed, and the board reports the split rather than deciding for you.</p>
+      </div>
+      <div class="feat">
+        <h3>Offered and never joined</h3>
+        <p>An offer that was not taken up is counted as an offer. It is not a placement, it starts no retention window, and it is not quietly left in the placed column.</p>
+      </div>
+      <div class="feat">
+        <h3>Confirmed working, but too early</h3>
+        <p>A check-in the day before the mark does not confirm retention at the mark. The trainee stays as a check-in that is due, and the basis says a confirmation came in early.</p>
+      </div>
+      <div class="feat">
+        <h3>Salary with no figure</h3>
+        <p>A placement with no salary recorded is counted as missing, never as nought, and the median and mean are worked out over the ones that have a figure.</p>
+      </div>
+      <div class="feat">
+        <h3>An empty batch</h3>
+        <p>No trainees means no percentages — not percentages of nought, and not a clean board. The headline says so in words.</p>
+      </div>
+    </div>
+
+    <h2>Money</h2>
+    <p>Salaries are integer minor units — <strong>paise</strong> in India, <strong>centavos</strong> in the Philippines — and never a binary float. ₹12,500.50 is stored as <code>1250050</code>, the unit is named in the data model, in the API, in the interface and in the CSV column headings, and an amount typed with three decimal places is refused rather than quietly rounded. Averages round half away from zero, in integers, and that is stated where the average is shown. Percentages are worked out in tenths of a per cent in integers, so the figure on the board, the figure in the export and the figure in the test are the same number.</p>
+
+    <h2>Scheme-ready reports — and what that phrase cannot mean here</h2>
+    <div class="note">
+      <p><strong>The export's column layout is this tool's own working layout. It is not a prescribed reporting format and it is not a copy of one.</strong></p>
+      <p>We did not have the current prescribed field layout for NSDC placement reporting in India, or for TESDA outcome reporting in the Philippines, and we did not invent one — a CSV that looks like an official return but is not is worse than a plainly unofficial one, because somebody will file it. So the layout is stated as this tool's own in the interface, in the README, here, and on the first line of the file itself; it lives in exactly one source file, <code>internal/outcomes/report.go</code>, so mapping it to the format your scheme actually prescribes is one edit in one place. Check it against the requirements in force for your scheme before you submit anything built from it.</p>
+    </div>
+    <p>What the export does carry is every trainee on the board — the unplaced, the unverified and the unreachable included — one row each, with the basis for every verdict in the row beside it, and a summary block that names exactly what the retained percentage's denominator contains. There is no filter and there will not be one: a report that can be narrowed to the good rows is a report nobody can trust.</p>
+
+    <h2>What it does not do, and will not claim</h2>
+    <ul>
+      <li><strong>It states no threshold.</strong> No required placement rate, no minimum retention percentage, no tranche split, no reporting deadline and no form number appears anywhere in it. Those are set by the guidelines of the scheme you are under, and they change. The tool counts what you recorded and shows its working; deciding whether that satisfies your scheme is yours.</li>
+      <li><strong>It does not make anybody compliant or eligible.</strong> It has no connection to NSDC, to the Skill India system, to TESDA or to anything else, and it knows only what you typed in. A trainee you did not enter cannot appear, and a date typed wrongly stays wrong.</li>
+      <li><strong>It holds no qualification catalogue.</strong> The qualification is recorded as text — your QP/NOS code or your National Certificate title, as your own records have it. There is no table of qualifications here to go out of date.</li>
+      <li><strong>It does not reconcile tranche payments.</strong> See below.</li>
+    </ul>
+
+    <h2>Tranche payments are a different tool's job</h2>
+    <p>Working out what a scheme owes a batch — milestone and tranche reconciliation against the payment terms — is not done here, and the placement evidence this register holds is an input to it. This tool produces the placement and retention outcomes; the companion tool reconciles the tranches:</p>
+    <pre>Skilling Scheme Batch Milestone Payment — tranche reconciliation
+  https://sreenivas-sadhu-prabhakara.github.io/skilling-scheme-batch-milestone-payment/</pre>
+
+    <h2>The bodies and instruments it names</h2>
+    <p>Only real ones, by their real names, and no numbers we could not stand behind:</p>
+    <ul>
+      <li><strong>NSDC</strong>, the National Skill Development Corporation, and <strong>PMKVY</strong>, the Pradhan Mantri Kaushal Vikas Yojana, under the <strong>Ministry of Skill Development and Entrepreneurship</strong> — India. Training under these schemes is aligned to the <strong>National Skills Qualifications Framework</strong> and its <strong>Qualification Packs / National Occupational Standards</strong>, which is why the qualification field exists and why role relevance is worth recording. <em>The reporting format, the required placement rate and the retention period your scheme asks for are set by the guidelines in force, and none of them is encoded in this tool.</em></li>
+      <li><strong>TESDA</strong>, the Technical Education and Skills Development Authority, created by the <strong>Technical Education and Skills Development Act of 1994 (Republic Act No. 7796)</strong> — the Philippines. Outcome reporting requirements, likewise, are TESDA's and are not encoded here.</li>
+    </ul>
+    <p>The three-month retention window is <strong>this tool's own default</strong>, and a setting rather than a constant. Three months is the window in common use in skilling outcome reporting and the one this tool was built for; it is not quoted from any instrument, so set the one your own scheme asks for and the whole board is worked out again from it.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o trainee-placement-retention-outcome .
+./trainee-placement-retention-outcome
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./trainee-placement-retention-outcome -addr 127.0.0.1:20281 -data ~/batch-outcomes.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:20281/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Settings &amp; data</strong> by naming your centre and choosing your market and retention window, then enrol a trainee under <strong>Record an entry</strong> and record the offer and the joining date.</p>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds trainees' names, mobile numbers, employers, roles and salaries — <strong>personal data about real people, and employment data about them</strong>.</p>
+    <p>It is written with owner-only permissions (mode 600) and written atomically, to a temporary file in the same directory and then renamed into place, so an interrupted write cannot corrupt what you already had. It is readable by the operating-system account that runs the tool and by nobody else on the machine — and also by anyone with administrator rights on that machine, and by anyone holding a copy of the file or of your backups. Back it up by copying that one file, and treat the copy exactly as you treat the file.</p>
+    <p><strong>No trainee's name or id is ever printed to the terminal the tool was started from, written to a log, or put in the name of an exported file.</strong> The export is called <code>placement-outcome-report.csv</code> whoever is in it. Its contents are a different matter: the report carries names, employers and salaries because a report without them is no use, so the downloaded file is personal data and belongs wherever you keep personal data.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any scheme portal. The <code>wa.me</code> and <code>sms:</code> links are strings for you to tap; the tool does not open them and does not know whether you did.</p>
+
+    <h2>Where we stopped short</h2>
+    <details class="assumptions">
+      <summary>Every figure in this tool, and what it is based on</summary>
+      <p><strong>The retention window — three months.</strong> This tool's own default, and a setting. It is the window the tool was built for and the one in common use in skilling outcome reporting; we are not quoting it from any instrument, and we do not assert that your scheme requires three months.</p>
+      <p><strong>The check-in lead — seven days before the mark.</strong> This tool's own convention, and a setting. Enough notice to reach somebody who does not answer the first time.</p>
+      <p><strong>Country calling codes — +91 for India, +63 for the Philippines.</strong> The ITU country calling codes, used only to complete a mobile number typed without one. The tool says in the note beside each link that it did so, because a number completed with the wrong code reaches nobody and only you can tell.</p>
+      <p><strong>No placement rate, no retention rate, no tranche split, no deadline, no form number.</strong> Not anywhere. These exist, they matter, and they are set by scheme guidelines that change; an invented figure in a tool that prints reports would be worse than no figure.</p>
+      <p><strong>No qualification catalogue.</strong> The qualification is text. We hold no table of QP/NOS codes or National Certificate titles, because a stale qualification table would be a quiet way to mis-state what a batch trained for.</p>
+      <p><strong>No fee or cost table.</strong> This tool knows nothing about what a batch cost or what it earns.</p>
+      <p><strong>The report layout.</strong> This tool's own, as set out above. Not sourced from any prescribed format, and not presented as one.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a record-keeping and reporting aid, not a compliance system.</strong> It is not legal advice, it files nothing on your behalf, and it is connected to no government or scheme system. It knows only what you typed in.</p>
+      <p>Confirm the reporting format, the retention period and any required rate with the scheme you are reporting under — your NSDC or MSDE scheme guidelines in India, your TESDA requirements in the Philippines — before you act on anything here or submit anything built from it.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
